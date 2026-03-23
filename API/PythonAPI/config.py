@@ -67,3 +67,16 @@ class Config:
         'CLASSROOM_DB_PATH',
         os.path.join(os.path.dirname(__file__), 'classroom_data.db')
     )
+# ===================== 项目全局数据库配置（必须添加）=====================
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+# 创建全局数据库引擎（所有模块共用）
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    pool_recycle=3600
+)
+
+# 创建全局会话工厂
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
